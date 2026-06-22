@@ -1,0 +1,6 @@
+                                            UNIQUE
+     A          R PFLOGINREC
+     A            USERNAME      10A         COLHDG('USERNAME')
+     A            PASSWORD       8A         COLHDG('PASSWORD')
+     A            UTYPE          1A         COLHDG('USER TYPE')
+     A          K USERNAME

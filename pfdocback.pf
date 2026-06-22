@@ -1,0 +1,7 @@
+                                            UNIQUE
+     A          R PFDOCTORRE
+     A            DOCNUMBER      5S 0       COLHDG('DOCTOR NUMBER')
+     A            DOCNAME       30A         COLHDG('DOCTOR NAME')
+     A            SPECIALTY      3A         COLHDG('SPECIALTY')
+     A            SPECNAME      30A         COLHDG('SPECIALTY NAME')
+     A          K DOCNUMBER

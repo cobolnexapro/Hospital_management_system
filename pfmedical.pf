@@ -1,0 +1,6 @@
+                                            UNIQUE
+     A          R PFMEDICALR
+     A            MED_CODE       3S 0       COLHDG('MEDICAL SERVICE CODE')
+     A            DESCRIPT      30A         COLHDG('DESCRIPTION')
+     A            LOCATION      40A         COLHDG('LOCATION')
+     A          K MED_CODE

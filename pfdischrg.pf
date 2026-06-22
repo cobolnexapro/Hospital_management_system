@@ -1,0 +1,7 @@
+                                            UNIQUE
+     A          R PFDISCHRGR
+     A            PATNUMBER      5S 0       COLHDG('PATIENT NUMBER')
+     A            PNAME         20A         COLHDG('PATIENT NAME')
+     A            DCHRGRR       30A         COLHDG('DISCHARGE REASON')
+     A            DCHRGDATE     10A         COLHDG('DISCHARGE DATE')
+     A          K PATNUMBER

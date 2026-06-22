@@ -1,0 +1,14 @@
+                                            UNIQUE
+     A          R PFADMITR
+     A            FIRSTNAME     10A         COLHDG('FIRST NAME')
+     A            LASTNAME      10A         COLHDG('LAST NAME')
+     A            SEX            1A         COLHDG('SEX')
+     A            DOB           10A         COLHDG('DOB')
+     A            ADMITDATE     10A         COLHDG('ADMIT DATE')
+     A            ADMITTIME      8A         COLHDG('ADMIT TIME')
+     A            MEDICALSER     3A         COLHDG('MEDICAL SERVICE')
+     A            DOCNUMBER      5S 0       COLHDG('DOCTOR NUMBER')
+     A            PADDRESS      20A         COLHDG('PATIENT ADDRESS')
+     A            PNUMBER       10S 0       COLHDG('PHONE NUMBER')
+     A            PATNUMBER      5S 0       COLHDG('PATIENT NUMBER')
+     A          K PATNUMBER

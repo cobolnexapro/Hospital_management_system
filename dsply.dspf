@@ -1,0 +1,1461 @@
+     A*%%TS  SD  20260219  090458  SHOURYA07   REL-V7R5M0  5770-WDS
+     A*%%EC
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      INDARA
+     A          R LOGINSRC
+     A*%%TS  SD  20260219  081353  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF05(05 'REFRESH')
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                  8 28'1. Existing user? Login'
+     A                                      COLOR(WHT)
+     A                                  9 28'2. Create a user account'
+     A                                      COLOR(WHT)
+     A                                 14 28'Enter your choice:'
+     A                                      COLOR(WHT)
+     A                                 23  2'F3=Exit '
+     A                                      COLOR(BLU)
+     A            LOGINOPT       1A  B 14 48
+     A  99                                  DSPATR(RI)
+     A                                 23 28'F5=Refresh'
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A            ERRMSG        30   O 24  3COLOR(WHT)
+     A  98                                  DSPATR(UL)
+     A  25                                  DSPATR(PC)
+     A          R LOGIN
+     A*%%TS  SD  20260206  052516  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'BACK')
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                  8 28'Username.....:'
+     A                                      COLOR(WHT)
+     A                                 10 28'Password.....:'
+     A                                      COLOR(WHT)
+     A            ERRMSG        50A  B 24  2COLOR(WHT)
+     A  25                                  DSPATR(UL)
+     A            LNUSER        10A  I  8 43
+     A            LNPASS        10A  I 10 43DSPATR(ND)
+     A                                 23  2'F3=Exit '
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                 23 36'F5=Refresh'
+     A                                      COLOR(BLU)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                  5 33'Login Screen'
+     A                                      COLOR(WHT)
+     A          R CREATEUSER
+     A*%%TS  SD  20260206  033146  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF04(04 'PROMPT')
+     A                                      CF12(12 'BACK')
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                 15 24'Confirm Password:'
+     A                                      COLOR(WHT)
+     A                                  9 24'User Type.......:'
+     A                                      COLOR(WHT)
+     A                                 11 24'Enter Username..:'
+     A                                      COLOR(WHT)
+     A                                 13 24'Enter Password..:'
+     A                                      COLOR(WHT)
+     A            CRUSER        10A  B 11 42DSPATR(PR)
+     A            CRPASS        10A  B 13 42
+     A  96                                  DSPATR(RI)
+     A  96                                  DSPATR(PC)
+     A            CRCPASS       10A  B 15 42
+     A  97                                  DSPATR(RI)
+     A  97                                  DSPATR(PC)
+     A            CRUTYPE        1A  B  9 42
+     A  98                                  DSPATR(RI)
+     A                                      DSPATR(PR)
+     A  98                                  DSPATR(PC)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                  7 24'Enter Full Name.:'
+     A                                      COLOR(WHT)
+     A            CRNAME        20A  B  7 42
+     A  95                                  DSPATR(RI)
+     A  95                                  DSPATR(PC)
+     A                                      CHECK(LC)
+     A                                  9 45'(F4=Prompt)'
+     A                                      COLOR(WHT)
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A          R UTYPEWDW
+     A*%%TS  SD  20251230  071519  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      CF12(12 'CANCEL')
+     A                                      CF03(03 'EXIT')
+     A                                      WINDOW(7 29 10 22)
+     A            UTYPE          2Y 0B  5  5SNGCHCFLD
+     A                                      CHOICE(1 '>DOCTOR')
+     A                                      CHOICE(2 '>PATIENT')
+     A                                  2  4'SELECT USER TYPE'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9  7'F12=CANCEL'
+     A                                      COLOR(BLU)
+     A          R HOME
+     A*%%TS  SD  20260204  235901  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'BACK')
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                 23  2'F3=Exit '
+     A                                      COLOR(BLU)
+     A                                  7 32'1. Admit'
+     A                                      COLOR(WHT)
+     A                                  8 32'2. Patient Inquiry'
+     A                                      COLOR(WHT)
+     A                                  9 32'3. Discharge'
+     A                                      COLOR(WHT)
+     A                                 10 32'4. Tables and codes'
+     A                                      COLOR(WHT)
+     A                                 11 32'5. Appointment'
+     A                                      COLOR(WHT)
+     A                                 15 29'Enter your choice'
+     A                                      COLOR(WHT)
+     A            HOMEOPT        1A  B 15 48
+     A  94                                  DSPATR(RI)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 12 32'6. Report'
+     A                                      COLOR(WHT)
+     A                                  3 32'Admin Home Screen'
+     A                                      COLOR(WHT)
+     A            ERRMSG        50A  B 24  2COLOR(WHT)
+     A  25                                  DSPATR(UL)
+     A          R ADMIT
+     A*%%TS  SD  20260205  070127  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'BACK')
+     A                                      CF04(04 'PROMPT')
+     A                                      RTNCSRLOC(&RCD &FLD &POS)
+     A                                      ALARM
+     A                                      MSGALARM
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                  7  6'First Name.....:'
+     A                                      COLOR(WHT)
+     A            ADFIRST       10A  B  7 23
+     A  83                                  DSPATR(RI)
+     A  83                                  DSPATR(PC)
+     A            ADLAST        10A  B  7 64
+     A  84                                  DSPATR(RI)
+     A  84                                  DSPATR(PC)
+     A                                  9  6'Sex............:'
+     A                                      COLOR(WHT)
+     A            ADSEX          1A  B  9 23
+     A  85                                  DSPATR(RI)
+     A  85                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            ADDOB         10A  B  9 64
+     A  86                                  DSPATR(RI)
+     A  86                                  DSPATR(PC)
+     A            ADDATE        10A  B 11 23
+     A  87                                  DSPATR(RI)
+     A  87                                  DSPATR(PC)
+     A            ADTIME         8A  B 11 64
+     A  88                                  DSPATR(RI)
+     A  88                                  DSPATR(PC)
+     A                                 11  6'Admit Date.....:'
+     A                                      COLOR(WHT)
+     A                                 13  6'Medical Service:'
+     A                                      COLOR(WHT)
+     A            ADMEDSER       3A  B 13 23
+     A  89                                  DSPATR(RI)
+     A  89                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            ADDOCNUM       5A  B 13 64
+     A  90                                  DSPATR(RI)
+     A  90                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A                                 15  6'Patient City...:'
+     A                                      COLOR(WHT)
+     A            ADADDRESS     20A  B 15 23
+     A  91                                  DSPATR(RI)
+     A  91                                  DSPATR(PC)
+     A                                  7 48'Last Name.....:'
+     A                                      COLOR(WHT)
+     A                                  9 48'DOB...........:'
+     A                                      COLOR(WHT)
+     A                                 11 48'Admit Time....:'
+     A                                      COLOR(WHT)
+     A                                  4 31'Patient Admit'
+     A                                      COLOR(WHT)
+     A                                 15 48'Patient Number:'
+     A                                      COLOR(WHT)
+     A            ADPNUM        10A  B 17 23
+     A  93                                  DSPATR(RI)
+     A  93                                  DSPATR(PC)
+     A            ADPATNUM       5A  B 15 64
+     A  92                                  DSPATR(RI)
+     A  92                                  DSPATR(PC)
+     A                                 13 48'Doctor Number.:'
+     A                                      COLOR(WHT)
+     A                                 17  6'Phone Number...:'
+     A                                      COLOR(WHT)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A            RCD           10A  H
+     A            FLD           10A  H
+     A            POS            4S 0H
+     A            ERRMSG        60A  O 24  2COLOR(WHT)
+     A                                  9 25'(F4=PROMPT)'
+     A                                      COLOR(BLU)
+     A                                 13 27'(F4=PROMPT)'
+     A                                      COLOR(BLU)
+     A                                 13 70'(F4=PROMPT)'
+     A                                      COLOR(BLU)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 10 63'(YYYY-MM-DD)'
+     A                                      COLOR(WHT)
+     A                                 12 22'(YYYY-MM-DD)'
+     A                                      COLOR(WHT)
+     A                                 12 63'(HH:MM:SS)'
+     A                                      COLOR(WHT)
+     A          R WDWMEDSFL                 SFL
+     A*%%TS  SD  20251230  073903  SHOURYA07   REL-V7R5M0  5770-WDS
+     A  40                                  SFLNXTCHG
+     A            WDWMEDOPT      1A  I  8  6COMP(EQ 'X')
+     A            WDWMEDCODE     3A  O  8 15
+     A            WDWMEDDES     20A  O  8 29
+     A          R WDWMEDCTL                 SFLCTL(WDWMEDSFL)
+     A*%%TS  SD  20260202  120402  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0004)
+     A                                      WINDOW(5 12 13 50)
+     A                                      CF12(12 'BACK')
+     A                                      OVERLAY
+     A  41                                  SFLDSP
+     A  42                                  SFLDSPCTL
+     A  43                                  SFLINZ
+     A  44                                  SFLCLR
+     A  45                                  SFLEND(*MORE)
+     A            WPPOS          4S 0H      SFLRCDNBR
+     A                                  6  5'OPT'
+     A                                      COLOR(WHT)
+     A                                  2 15'SELECT MEDICAL SERVICE'
+     A                                      COLOR(BLU)
+     A                                  6 14'MED CODE'
+     A                                      COLOR(WHT)
+     A                                  6 29'DESCRIPTION'
+     A                                      COLOR(WHT)
+     A                                  3 17'(TYPE X TO SELECT)'
+     A                                      COLOR(BLU)
+     A                                  4 37'F12=Cancel'
+     A                                      COLOR(BLU)
+     A          R WDWCCDSFL                 SFL
+     A*%%TS  SD  20260128  074153  SHOURYA     REL-V7R5M0  5770-WDS
+     A  76                                  SFLNXTCHG
+     A            WDWCCDOPT      1A  I  8  6COMP(EQ 'X')
+     A            WDWCCDCODE     5A  O  8 15
+     A            WDWCCDDES      7Y 0O  8 29EDTWRD('     .  ')
+     A          R WDWCCDCTL                 SFLCTL(WDWCCDSFL)
+     A*%%TS  SD  20260202  120402  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0004)
+     A                                      WINDOW(5 12 13 50)
+     A                                      CF12(12 'BACK')
+     A                                      OVERLAY
+     A  77                                  SFLDSP
+     A  78                                  SFLDSPCTL
+     A  79                                  SFLINZ
+     A  80                                  SFLCLR
+     A  81                                  SFLEND(*MORE)
+     A            WPPOS          4S 0H      SFLRCDNBR
+     A                                  6  5'OPT'
+     A                                      COLOR(WHT)
+     A                                  2 17'SELECT CHARGE CODE'
+     A                                      COLOR(BLU)
+     A                                  6 14'CHR CODE'
+     A                                      COLOR(WHT)
+     A                                  4 17'(TYPE X TO SELECT)'
+     A                                      COLOR(BLU)
+     A                                  6 29'AMOUNT'
+     A                                      COLOR(WHT)
+     A                                  4 39'F12=Cancel'
+     A                                      COLOR(BLU)
+     A          R WDWDOCSFL                 SFL
+     A*%%TS  SD  20251230  074532  SHOURYA07   REL-V7R5M0  5770-WDS
+     A  50                                  SFLNXTCHG
+     A            WDWDOCOPT      1A  I  8  6COMP(EQ 'X')
+     A            WDWDOCCODE     5A  O  8 15
+     A            WDWDOCDES     20A  O  8 29
+     A          R WDWDOCCTL                 SFLCTL(WDWDOCSFL)
+     A*%%TS  SD  20260202  120402  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0004)
+     A                                      WINDOW(5 12 13 50)
+     A                                      CF12(12 'BACK')
+     A                                      OVERLAY
+     A  51                                  SFLDSP
+     A  52                                  SFLDSPCTL
+     A  53                                  SFLINZ
+     A  54                                  SFLCLR
+     A  55                                  SFLEND(*MORE)
+     A            WPPOS          4S 0H      SFLRCDNBR
+     A                                  6  5'OPT'
+     A                                      COLOR(WHT)
+     A                                  6 14'DOC CODE'
+     A                                      COLOR(WHT)
+     A                                  2 20'SELECT DOCTOR'
+     A                                      COLOR(BLU)
+     A                                  6 29'DOCTOR NAME'
+     A                                      COLOR(WHT)
+     A                                  4 17'(TYPE X TO SELECT)'
+     A                                      COLOR(BLU)
+     A                                  4 39'F12=Cancel'
+     A                                      COLOR(BLU)
+     A          R ADSEXWDW
+     A*%%TS  SD  20251226  123504  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      CF12(12 'CANCEL')
+     A                                      CF03(03 'EXIT')
+     A                                      WINDOW(7 29 10 22)
+     A            ADSEX          2Y 0B  5  5SNGCHCFLD
+     A                                      CHOICE(1 '>MALE')
+     A                                      CHOICE(2 '>FEMALE')
+     A                                      CHOICE(3 '>OTHERS')
+     A                                  2  4'SELECT USER TYPE'
+     A                                      COLOR(WHT)
+     A                                      DSPATR(UL)
+     A                                  9  7'F12=CANCEL'
+     A                                      COLOR(BLU)
+     A          R INQUIRYSFL                SFL
+     A*%%TS  SD  20260203  024658  SHOURYA     REL-V7R5M0  5770-WDS
+     A  70                                  SFLNXTCHG
+     A            INSOPT         1A  B 11  3
+     A  69                                  DSPATR(RI)
+     A            INSNUM         5A  O 11 11
+     A            INSFIRST      10A  O 11 31
+     A            INSLAST       10A  O 11 46
+     A            INSADT        10A  O 11 63
+     A          R INQUIRYCTL                SFLCTL(INQUIRYSFL)
+     A*%%TS  SD  20260202  120321  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0005)
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                      OVERLAY
+     A  71                                  SFLDSP
+     A  72                                  SFLDSPCTL
+     A  73                                  SFLINZ
+     A  74                                  SFLCLR
+     A  75                                  SFLEND(*MORE)
+     A            WPPOS          4S 0H      SFLRCDNBR(*TOP)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                  4 34'Inquiry Screen'
+     A                                      COLOR(WHT)
+     A                                  9  2'Option'
+     A                                      COLOR(WHT)
+     A                                  9 31'First Name'
+     A                                      COLOR(WHT)
+     A                                  9 46'Last Name'
+     A                                      COLOR(WHT)
+     A                                  9 63'Admit Date'
+     A                                      COLOR(WHT)
+     A                                  7  2'2=Change'
+     A                                      COLOR(BLU)
+     A                                  7 26'5=Display'
+     A                                      COLOR(BLU)
+     A                                  9 11'Patient Number'
+     A                                      COLOR(WHT)
+     A                                  4 52'Position to..'
+     A            POSTO         10A  I  4 67
+     A          R INQUIRYF
+     A*%%TS  SD  20260204  005005  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      OVERLAY
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 68'F12=Cancel'
+     A                                      COLOR(BLU)
+     A            GARBAGE       60   B 22  2DSPATR(ND)
+     A            ERRMSG        50   O 24  2COLOR(WHT)
+     A          R INQUIRYU
+     A*%%TS  SD  20260204  043449  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                 23  2'F3=Exit '
+     A                                      COLOR(BLU)
+     A                                  5 33'Patient Inquiry'
+     A                                      COLOR(WHT)
+     A                                  7  7'Patient Number:'
+     A                                      COLOR(WHT)
+     A                                 13  7'Sex...........:'
+     A                                      COLOR(WHT)
+     A                                 17 46'Total Charges...:'
+     A                                      COLOR(WHT)
+     A                                  7 46'Medical Services:'
+     A                                      COLOR(WHT)
+     A                                 15  7'Phone Number..:'
+     A                                      COLOR(WHT)
+     A                                 17  7'Address.......:'
+     A                                      COLOR(WHT)
+     A                                  9  7'Name..........:'
+     A                                      COLOR(WHT)
+     A                                 11  7'DOB...........:'
+     A                                      COLOR(WHT)
+     A                                 13 46'Todays Charges..:'
+     A                                      COLOR(WHT)
+     A                                 15 46'Doctor Number...:'
+     A                                      COLOR(WHT)
+     A                                  9 46'Admit Date......:'
+     A                                      COLOR(WHT)
+     A                                 11 46'Admit Time......:'
+     A                                      COLOR(WHT)
+     A            INNAME        20A  B  9 23
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A            INSEX          1A  B 13 23DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            INDOB         10A  B 11 23
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A            INDATE        10A  B  9 64
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A            INTIME         8A  B 11 64
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A            INMEDSER       3A  B  7 64DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            INDOCNUM       5A  B 15 64DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            INADDRESS     20A  B 17 23
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A            INPNUM        10A  B 15 23
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A            INPATNUM       5A  B  7 23
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                 23 68'F12=Cancel'
+     A                                      COLOR(BLU)
+     A            INTCHR         7Y 0B 13 64EDTWRD('     .  ')
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A            INTTLCHR       9Y 0B 17 64EDTWRD('       .  ')
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A          R INQUIRY
+     A*%%TS  SD  20260204  234310  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF10(10 'PAYMENT')
+     A                                      CF04(04 'PROMPT')
+     A                                      CF12(12 'CANCEL')
+     A                                      CF09(09 'CHARGE ENTRY')
+     A                                      RTNCSRLOC(&RCD &FLD &POS)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                 23  2'F3=Exit '
+     A                                      COLOR(BLU)
+     A                                  5 33'Patient Inquiry'
+     A                                      COLOR(WHT)
+     A                                  7  7'Patient Number:'
+     A                                      COLOR(WHT)
+     A                                 13  7'Sex...........:'
+     A                                      COLOR(WHT)
+     A                                 17 46'Total Charges...:'
+     A                                      COLOR(WHT)
+     A                                  7 46'Medical Services:'
+     A                                      COLOR(WHT)
+     A                                 15  7'Phone Number..:'
+     A                                      COLOR(WHT)
+     A                                 17  7'Address.......:'
+     A                                      COLOR(WHT)
+     A                                  9  7'Name..........:'
+     A                                      COLOR(WHT)
+     A                                 11  7'DOB...........:'
+     A                                      COLOR(WHT)
+     A                                 13 46'Todays Charges..:'
+     A                                      COLOR(WHT)
+     A                                 15 46'Doctor Number...:'
+     A                                      COLOR(WHT)
+     A                                  9 46'Admit Date......:'
+     A                                      COLOR(WHT)
+     A                                 11 46'Admit Time......:'
+     A                                      COLOR(WHT)
+     A            INNAME        20A  B  9 23
+     A  83                                  DSPATR(RI)
+     A  83                                  DSPATR(PC)
+     A            INSEX          1A  B 13 23DSPATR(PR)
+     A            INDOB         10A  B 11 23
+     A  86                                  DSPATR(RI)
+     A  86                                  DSPATR(PC)
+     A            INDATE        10A  B  9 64
+     A  87                                  DSPATR(RI)
+     A  87                                  DSPATR(PC)
+     A            INTIME         8A  B 11 64
+     A  88                                  DSPATR(RI)
+     A            INMEDSER       3A  B  7 64DSPATR(PR)
+     A  89                                  DSPATR(RI)
+     A  89                                  DSPATR(PC)
+     A            INDOCNUM       5A  B 15 64DSPATR(PR)
+     A  90                                  DSPATR(RI)
+     A  90                                  DSPATR(PC)
+     A            INADDRESS     20A  B 17 23
+     A  91                                  DSPATR(RI)
+     A  91                                  DSPATR(PC)
+     A            INPNUM        10A  B 15 23
+     A  93                                  DSPATR(RI)
+     A  93                                  DSPATR(PC)
+     A            INPATNUM       5A  B  7 23
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                 23 68'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 13 27'(F4=PROMPT)'
+     A                                      COLOR(WHT)
+     A                                  7 69'(F4=PROMPT)'
+     A                                      COLOR(WHT)
+     A                                 15 70'(F4=PROMPT)'
+     A                                      COLOR(WHT)
+     A            INTCHR         7Y 0B 13 64EDTWRD('     .  ')
+     A                                      DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            INTTLCHR       9Y 0B 17 64EDTWRD('       .  ')
+     A                                      DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            RCD           10A  H
+     A            FLD           10A  H
+     A            POS            4S 0H
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A                                 23 20'F9=Charge Entry'
+     A                                      COLOR(BLU)
+     A                                 23 46'F10=Payment'
+     A                                      COLOR(BLU)
+     A          R INQUIRYSRC
+     A*%%TS  SD  20260201  112620  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF05(05 'REFRESH')
+     A                                      CF12(12 'CANCEL')
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                 23 35'F5=Refresh '
+     A                                      COLOR(BLU)
+     A                                 23  2'F3=Back '
+     A                                      COLOR(BLU)
+     A                                  5 31'Patient Inquiry'
+     A                                      COLOR(WHT)
+     A                                 10 23'Patient Number'
+     A                                      COLOR(WHT)
+     A            INSPATNUM      5S 0B 10 40
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A          R CHARGE
+     A*%%TS  SD  20260205  073521  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                      CF04(04 'PROMPT')
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                  4 31'Patient Charge Entry'
+     A                                      COLOR(WHT)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                  7  7'Patient Number:'
+     A                                      COLOR(WHT)
+     A                                  9  7'Patient Name..:'
+     A                                      COLOR(WHT)
+     A                                 18 39'Total Charge...:'
+     A                                      COLOR(WHT)
+     A                                  7 30'Admit Date:'
+     A                                      COLOR(WHT)
+     A                                  7 55'Admit Time:'
+     A                                      COLOR(WHT)
+     A                                 12  7'Charge Code 1..:'
+     A                                      COLOR(WHT)
+     A                                 15  7'Charge Code 2..:'
+     A                                      COLOR(WHT)
+     A                                 18  7'Charge Code 3..:'
+     A                                      COLOR(WHT)
+     A                                 12 39'Charge Code 4..:'
+     A                                      COLOR(WHT)
+     A                                 15 39'Charge Code 5..:'
+     A                                      COLOR(WHT)
+     A                                 13  7'Charge Amount 1:'
+     A                                      COLOR(WHT)
+     A                                 16  7'Charge Amount 2:'
+     A                                      COLOR(WHT)
+     A                                 19  7'Charge Amount 3:'
+     A                                      COLOR(WHT)
+     A                                 13 39'Charge Amount 4:'
+     A                                      COLOR(WHT)
+     A                                 16 39'Charge Amount 5:'
+     A                                      COLOR(WHT)
+     A            CHRPATNUM      5A  B  7 23DSPATR(PR)
+     A            CHRNAME       20A  B  9 23DSPATR(PR)
+     A            CHRDATE         L  B  7 42DSPATR(PR)
+     A            CHRTIME         T  B  7 67DSPATR(PR)
+     A            CHRTDATE      10A  B  9 59DSPATR(PR)
+     A            CHRCODE1       5A  B 12 24
+     A  30                                  DSPATR(RI)
+     A  30                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            CHRCODE2       5A  B 15 24
+     A  31                                  DSPATR(RI)
+     A  31                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            CHRCODE3       5A  B 18 24
+     A  32                                  DSPATR(RI)
+     A  32                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            CHRCODE4       5A  B 12 56
+     A  33                                  DSPATR(RI)
+     A  33                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            CHRCODE5       5A  B 15 56
+     A  34                                  DSPATR(RI)
+     A  34                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            CHRAMNT1       7Y 0B 13 24EDTWRD('     .  ')
+     A  35                                  DSPATR(RI)
+     A  35                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            CHRAMNT2       7Y 0B 16 24EDTWRD('     .  ')
+     A  36                                  DSPATR(RI)
+     A  36                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            CHRAMNT3       7Y 0B 19 24EDTWRD('     .  ')
+     A  37                                  DSPATR(RI)
+     A  37                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            CHRAMNT4       7Y 0B 13 56EDTWRD('     .  ')
+     A  38                                  DSPATR(RI)
+     A  38                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            CHRAMNT5       7Y 0B 16 56EDTWRD('     .  ')
+     A  39                                  DSPATR(RI)
+     A  39                                  DSPATR(PC)
+     A                                      DSPATR(PR)
+     A            CHRTTLCHR      9Y 0B 18 56EDTWRD('       .  ')
+     A                                      DSPATR(PR)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                  9 47'Today Date:'
+     A                                      COLOR(WHT)
+     A                                 23 36'F4=Prompt'
+     A                                      COLOR(BLU)
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A          R PAYMENT
+     A*%%TS  SD  20260204  235224  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                      CF06(06 'ADD PAYMENT')
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                  4 29'Patient Charges Payment'
+     A                                      COLOR(WHT)
+     A                                  9  6'Patient Number.:'
+     A                                      COLOR(WHT)
+     A                                 11  6'Patient Name...:'
+     A                                      COLOR(WHT)
+     A                                  9 47'Admit Date....:'
+     A                                      COLOR(WHT)
+     A                                 11 47'Admit Time....:'
+     A                                      COLOR(WHT)
+     A                                 13 47'Total Charges.:'
+     A                                      COLOR(WHT)
+     A                                 23  3'F3=Back'
+     A                                      COLOR(BLU)
+     A            PYPATNUM       5A  B  9 23DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            PYNAME        20A  B 11 23DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            PYDATE          L  B  9 63DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            PYTIME          T  B 11 63DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 19  6'Charge Amount..:'
+     A                                      COLOR(WHT)
+     A            PYTTLCHR       9Y 0B 13 63DSPATR(PR)
+     A                                      EDTWRD('       .  ')
+     A  25                                  DSPATR(UL)
+     A            PYDAMNT        7Y 0B 19 23EDTWRD('     .  ')
+     A                                 23 34'F6=Add Payment'
+     A                                      COLOR(BLU)
+     A                                 17  6'Todays Date....:'
+     A                                      COLOR(WHT)
+     A            PYTDATE       10A  B 17 23DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            ERRMSG        50A  O 24  3COLOR(WHT)
+     A          R DISCHRSRC
+     A*%%TS  SD  20260202  130812  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                  4 32'Patient Discharge'
+     A                                      COLOR(WHT)
+     A                                  9 22'Patient Number'
+     A                                      COLOR(WHT)
+     A            DCSPATNUM      5A  B  9 40
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A            ERRMSG        50   O 24  2COLOR(WHT)
+     A          R DISCHR
+     A*%%TS  SD  20260205  075745  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                      CF04(04 'DISCHARGE PATIENT')
+     A                                      CF10(10 'PAYMENT')
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                  5 36'Discharge'
+     A                                      COLOR(WHT)
+     A                                  9  8'Patient Number...:'
+     A                                      COLOR(WHT)
+     A                                  9 40'Patient Name.:'
+     A                                      COLOR(WHT)
+     A                                 11  8'Discharge Reason.:'
+     A                                      COLOR(WHT)
+     A                                 13  8'Discharge Date...:'
+     A                                      COLOR(WHT)
+     A            DCNAME        20A  B  9 55DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            DCPATNUM       5A  B  9 27DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            DCREASON      30A  B 11 27
+     A  99                                  DSPATR(RI)
+     A            DCDATE        10A  B 13 27DSPATR(PR)
+     A  25                                  DSPATR(UL)
+     A            DCTOTAL        9Y 0B 15 27DSPATR(PR)
+     A                                      EDTWRD('       .  ')
+     A  25                                  DSPATR(UL)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A                                 15  8'Total Charges....:'
+     A                                      COLOR(WHT)
+     A                                 23 35'F10=Payment'
+     A                                      COLOR(BLU)
+     A          R APPSFL                    SFL
+     A*%%TS  SD  20260204  004538  SHOURYA     REL-V7R5M0  5770-WDS
+     A  60                                  SFLNXTCHG
+     A            APPSOPT        1A  B 10  6
+     A            APPSDOCNAM    20A  O 10 16
+     A            APPSDOCNUM     5A  O 10 40
+     A            APPSPATNAM    20A  O 10 58
+     A          R APPCTL                    SFLCTL(APPSFL)
+     A*%%TS  SD  20260130  070301  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0005)
+     A                                      CF03(03 'EXIT')
+     A                                      CF05(05 'REFRESH')
+     A                                      CF06(06 'CREATE')
+     A                                      CF12(12 'CANCEL')
+     A                                      CF07(07 'ACTIVE/ALL')
+     A                                      OVERLAY
+     A  61                                  SFLDSP
+     A  62                                  SFLDSPCTL
+     A  63                                  SFLINZ
+     A  64                                  SFLCLR
+     A  65                                  SFLEND(*MORE)
+     A            WPPOS          4S 0H      SFLRCDNBR
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 73TIME
+     A                                  4 35'Appointment'
+     A                                      COLOR(WHT)
+     A                                  6 47'5=Display'
+     A                                      COLOR(BLU)
+     A                                  8 15'Doctor Name'
+     A                                      COLOR(WHT)
+     A                                  8 39'Doctor Number'
+     A                                      COLOR(WHT)
+     A                                  8 57'Patient Name'
+     A                                      COLOR(WHT)
+     A                                  8  5'Option'
+     A                                      COLOR(WHT)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  6  2'2=Change'
+     A                                      COLOR(BLU)
+     A                                  6 24'4=Delete'
+     A                                      COLOR(BLU)
+     A          R APPOINT
+     A*%%TS  SD  20260206  001247  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                      CF04(04 'PROMPT')
+     A                                      RTNCSRLOC(&RCD &FLD &POS)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 72TIME
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                  5 35'Appointment'
+     A                                      COLOR(WHT)
+     A                                  8  6'Patient Number..:'
+     A                                      COLOR(WHT)
+     A                                  8 42'Patient Name..:'
+     A                                      COLOR(WHT)
+     A                                 10  6'Doctor Number...:'
+     A                                      COLOR(WHT)
+     A                                 12  6'Doctor Name.....:'
+     A                                      COLOR(WHT)
+     A                                 16 42'Specialty Name:'
+     A                                      COLOR(WHT)
+     A                                 14 42'Specialty Code:'
+     A                                      COLOR(WHT)
+     A                                 14  6'Appointment Date:'
+     A                                      COLOR(WHT)
+     A                                 16  6'Appointment Time:'
+     A                                      COLOR(WHT)
+     A            APPNUM         5A  B  8 24
+     A  25                                  DSPATR(UL)
+     A  29                                  DSPATR(PR)
+     A  83                                  DSPATR(RI)
+     A            APPDOCNUM      5A  B 10 24
+     A  25                                  DSPATR(UL)
+     A  28                                  DSPATR(PR)
+     A  85                                  DSPATR(RI)
+     A            APPSPCODE      3A  B 14 58
+     A  25                                  DSPATR(UL)
+     A  28                                  DSPATR(PR)
+     A  84                                  DSPATR(RI)
+     A            APPDATE       10A  B 14 24
+     A  30                                  DSPATR(UL)
+     A  27                                  DSPATR(PR)
+     A  86                                  DSPATR(RI)
+     A            APPTIME        8A  B 16 24
+     A  30                                  DSPATR(UL)
+     A  27                                  DSPATR(PR)
+     A  87                                  DSPATR(RI)
+     A            APPNAME       20A  B  8 58
+     A  26                                  DSPATR(UL)
+     A  28                                  DSPATR(PR)
+     A            APPDOCNAME    30A  B 12 24
+     A  26                                  DSPATR(UL)
+     A  28                                  DSPATR(PR)
+     A            APPSPNAME     20A  B 16 58
+     A  26                                  DSPATR(UL)
+     A  28                                  DSPATR(PR)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1 66'TIME:'
+     A                                      COLOR(WHT)
+     A                                 23 68'F12=Cancel'
+     A                                      COLOR(BLU)
+     A            APPSTATUS      5A  B 18 24
+     A  30                                  DSPATR(UL)
+     A  27                                  DSPATR(PR)
+     A  88                                  DSPATR(RI)
+     A            RCD           10A  H
+     A            FLD           10A  H
+     A            POS            4S 0H
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A                                 14 62'(F4=Prompt)'
+     A                                      COLOR(WHT)
+     A  98                                  DSPATR(ND)
+     A                                 10 30'(F4=Prompt)'
+     A                                      COLOR(WHT)
+     A  98                                  DSPATR(ND)
+     A                                 18  6'Status..........:'
+     A                                      COLOR(WHT)
+     A                                 15 23'(YYYY-MM-DD)'
+     A                                      COLOR(WHT)
+     A                                 17 23'(HH:MM:SS)'
+     A                                      COLOR(WHT)
+     A          R APPFOOTER
+     A*%%TS  SD  20260204  005005  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                      OVERLAY
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 23 23'F6=Create'
+     A                                      COLOR(BLU)
+     A                                 23 47'F7=Active/All'
+     A                                      COLOR(BLU)
+     A            GARBAGE       60   B 22  2DSPATR(ND)
+     A            ERRMSG        50   O 24  2COLOR(WHT)
+     A          R TCSRC
+     A*%%TS  SD  20260204  041624  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                  4 29'Tables And Codes'
+     A                                      COLOR(WHT)
+     A                                  8 28'1. Doctors'
+     A                                      COLOR(WHT)
+     A                                  9 28'2. Medical Service'
+     A                                      COLOR(WHT)
+     A                                 15 25'Enter your choice'
+     A                                      COLOR(WHT)
+     A            TCOPT          1A  B 15 47
+     A  99                                  DSPATR(RI)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 10 28'3. Charges Code'
+     A                                      COLOR(WHT)
+     A            ERRMSG        50   B 24  2COLOR(WHT)
+     A          R TCDOCSFL                  SFL
+     A*%%TS  SD  20260115  020814  SHOURYA     REL-V7R5M0  5770-WDS
+     A  50                                  SFLNXTCHG
+     A            TCDOPT         1A  B 11  5
+     A            TCDNUM         5A  O 11 16
+     A            TCDNAME       30A  O 11 26
+     A            TCDSPEC        3A  O 11 61
+     A          R TCDOCCTL                  SFLCTL(TCDOCSFL)
+     A*%%TS  SD  20260205  002055  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0005)
+     A                                      CF03(03 'EXIT')
+     A                                      CF06(06 'CREATE')
+     A                                      CF12(12 'CANCEL')
+     A                                      OVERLAY
+     A  51                                  SFLDSP
+     A  52                                  SFLDSPCTL
+     A  53                                  SFLINZ
+     A  54                                  SFLCLR
+     A  55                                  SFLEND(*MORE)
+     A            WPPOS          4S 0H      SFLRCDNBR
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                  1 27'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  5 34'Doctor Master'
+     A                                      COLOR(WHT)
+     A                                  9  4'Option'
+     A                                      COLOR(WHT)
+     A                                  9 15'Number'
+     A                                      COLOR(WHT)
+     A                                  9 25'Name'
+     A                                      COLOR(WHT)
+     A                                  9 60'Specialty'
+     A                                      COLOR(WHT)
+     A                                  7  2'2=Change'
+     A                                      COLOR(BLU)
+     A                                  7 46'5=Display'
+     A                                      COLOR(BLU)
+     A                                  7 23'4=Delete'
+     A                                      COLOR(BLU)
+     A          R TCDFOOT
+     A*%%TS  SD  20260203  235620  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      OVERLAY
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A            GARBAGE       60A  B 22  2DSPATR(ND)
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A                                 23 38'F6=Add'
+     A                                      COLOR(BLU)
+     A          R TCDOCTOR
+     A*%%TS  SD  20260205  002822  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                      CF04(04 'PROMPT')
+     A                                      RTNCSRLOC(&RCD &FLD &POS)
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                  8 26'Doctor Number.:'
+     A                                      COLOR(WHT)
+     A                                 10 26'Doctor Name...:'
+     A                                      COLOR(WHT)
+     A                                 12 26'Specialty Code:'
+     A                                      COLOR(WHT)
+     A                                 14 26'Specialty.....:'
+     A                                      COLOR(WHT)
+     A            TCDOCNUM       5A  B  8 42
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A  83                                  DSPATR(RI)
+     A            TCDOCNAME     30A  B 10 42
+     A  26                                  DSPATR(UL)
+     A  27                                  DSPATR(PR)
+     A                                      CHECK(LC)
+     A  84                                  DSPATR(RI)
+     A            TCDOCCODE      3A  B 12 42
+     A  26                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A  85                                  DSPATR(RI)
+     A            TCDOCSP       30A  B 14 42
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A            RCD           10A  H
+     A            FLD           10A  H
+     A            POS            4S 0H
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A                                 12 48'(F4=Prompt)'
+     A                                      COLOR(WHT)
+     A  28                                  DSPATR(ND)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A          R TCMEDSFL                  SFL
+     A*%%TS  SD  20260203  042615  SHOURYA     REL-V7R5M0  5770-WDS
+     A  40                                  SFLNXTCHG
+     A            TCMOPT         1A  B 11  4
+     A  69                                  DSPATR(RI)
+     A  69                                  DSPATR(PC)
+     A            TCMNUM         3A  O 11 11
+     A            TCMNAME       30A  O 11 18
+     A            TCMLOC        30A  O 11 50
+     A          R TCMEDCTL                  SFLCTL(TCMEDSFL)
+     A*%%TS  SD  20260130  070535  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0005)
+     A                                      CF03(03 'exit')
+     A                                      CF12(12 'cancel')
+     A                                      CF06(06 'CREATE')
+     A                                      OVERLAY
+     A  41                                  SFLDSP
+     A  42                                  SFLDSPCTL
+     A  43                                  SFLINZ
+     A  44                                  SFLCLR
+     A  45                                  SFLEND(*MORE)
+     A            WPPOS          4S 0H      SFLRCDNBR
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  5 33'Medical Service'
+     A                                      COLOR(WHT)
+     A                                  7 25'5=Display'
+     A                                      COLOR(BLU)
+     A                                  9  2'Option'
+     A                                      COLOR(WHT)
+     A                                  9 10'Number'
+     A                                      COLOR(WHT)
+     A                                  9 18'Name'
+     A                                      COLOR(WHT)
+     A                                  9 50'Location'
+     A                                      COLOR(WHT)
+     A                                  7  2'4=Delete'
+     A                                      COLOR(BLU)
+     A          R TCMEDFOOT
+     A*%%TS  SD  20260203  235620  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      OVERLAY
+     A                                 23 68'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 38'F6=Add'
+     A                                      COLOR(BLU)
+     A            GARBAGE       60A  B 22  2DSPATR(ND)
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A          R TCMEDICAL
+     A*%%TS  SD  20260206  045139  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                      CF04(04 'PROMPT')
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                  8 24'Medical Code:'
+     A                                      COLOR(WHT)
+     A                                 10 24'Medical Name:'
+     A                                      COLOR(WHT)
+     A                                 12 24'Location....:'
+     A                                      COLOR(WHT)
+     A            TCMEDNUM       3A  B  8 38
+     A  25                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A            TCMEDNAME     30A  B 10 38
+     A  26                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A                                      CHECK(LC)
+     A  83                                  DSPATR(RI)
+     A            TCMEDLOC      40A  B 12 38
+     A  26                                  DSPATR(UL)
+     A                                      DSPATR(PR)
+     A                                      CHECK(LC)
+     A  84                                  DSPATR(RI)
+     A            ERRMSG        50A  O 24  3COLOR(WHT)
+     A                                 23 36'F4=Prompt'
+     A                                      COLOR(BLU)
+     A          R CHGPASSWD
+     A*%%TS  SD  20260206  052516  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'exit')
+     A                                      CF12(12 'cancel')
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  5 33'Change Password'
+     A                                      COLOR(WHT)
+     A                                  8 28'Username....:'
+     A                                      COLOR(WHT)
+     A                                 10 28'New Password:'
+     A                                      COLOR(WHT)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A            CHUSER        10A  B  8 42DSPATR(PR)
+     A            CHNPASS       10A  B 10 42DSPATR(ND)
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A          R REPORTSRC
+     A*%%TS  SD  20260201  112620  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'exit')
+     A                                      CF12(12 'cancel')
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                  5 34'Report Screen'
+     A                                      COLOR(WHT)
+     A                                  8 28'Patient Number'
+     A                                      COLOR(WHT)
+     A            RSPATNUM       5A  B  8 44
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A          R REPORT
+     A*%%TS  SD  20260122  021920  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'exit')
+     A                                      CF12(12 'cancel')
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                 23  2'Enter=Continue'
+     A                                      COLOR(BLU)
+     A                                 23 37'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                  2 38'Report'
+     A                                      COLOR(WHT)
+     A                                  4  2'Patient Number:'
+     A                                      COLOR(WHT)
+     A            RPATNUM        5A  O  4 18
+     A                                  4 33'Patient Name...:'
+     A                                      COLOR(WHT)
+     A            RPATNAME      20A  O  4 50
+     A                                  8  2'Phone Number..:'
+     A                                      COLOR(WHT)
+     A            RPNUMBER      10A  O  8 18
+     A                                  6  2'Gender........:'
+     A                                      COLOR(WHT)
+     A            RGENDER        1A  O  6 18
+     A                                 10  2'Admit Date....:'
+     A                                      COLOR(WHT)
+     A            RADATE        10A  O 10 18
+     A                                 10 33'Discharge Date.:'
+     A                                      COLOR(WHT)
+     A            RDDATE        10A  O 10 50
+     A                                  8 33'Medical Service:'
+     A                                      COLOR(WHT)
+     A            RMEDSER       30A  O  8 50
+     A                                  6 33'Doctor Name....:'
+     A                                      COLOR(WHT)
+     A            RDOCNAME      30A  O  6 50
+     A                                 12  2'Charge Code 1.:'
+     A                                      COLOR(WHT)
+     A                                 14  2'Charge Code 2.:'
+     A                                      COLOR(WHT)
+     A                                 16  2'Charge Code 3.:'
+     A                                      COLOR(WHT)
+     A                                 18  2'Charge Code 4.:'
+     A                                      COLOR(WHT)
+     A                                 20  2'Charge Code 5.:'
+     A                                      COLOR(WHT)
+     A            RCH1           5A  O 12 18
+     A            RCH2           5A  O 14 18
+     A            RCH3           5A  O 16 18
+     A            RCH4           5A  O 18 18
+     A            RCH5           5A  O 20 18
+     A                                 12 33'Charge Amount..:'
+     A                                      COLOR(WHT)
+     A            RAM1           7Y 0O 12 50EDTWRD('     .  ')
+     A                                 14 33'Charge Amount..:'
+     A                                      COLOR(WHT)
+     A            RAM2           7Y 0O 14 50EDTWRD('     .  ')
+     A                                 16 33'Charge Amount..:'
+     A                                      COLOR(WHT)
+     A            RAM3           7Y 0O 16 50EDTWRD('     .  ')
+     A                                 18 33'Charge Amount..:'
+     A                                      COLOR(WHT)
+     A            RAM4           7Y 0O 18 50EDTWRD('     .  ')
+     A                                 20 33'Charge Amount..:'
+     A                                      COLOR(WHT)
+     A            RAM5           7Y 0O 20 50EDTWRD('     .  ')
+     A                                 21 50'Total Payment.:'
+     A                                      COLOR(WHT)
+     A            RTTL           9A  O 21 66
+     A          R DPHOMESRC
+     A*%%TS  SD  20260204  045157  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                  3 35'Home Screen'
+     A                                      COLOR(WHT)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                  7 31'1. Patient Inquiry'
+     A                                      COLOR(WHT)
+     A                                  8 31'2. Appointment'
+     A                                      COLOR(WHT)
+     A                                  9 31'3. Reports'
+     A                                      COLOR(WHT)
+     A                                 15 25'Enter your choice'
+     A                                      COLOR(WHT)
+     A            DPHOMEOPT      1A  B 15 47
+     A  94                                  DSPATR(RI)
+     A  94                                  DSPATR(PC)
+     A            ERRMSG        50   O 24  2COLOR(WHT)
+     A          R CCODESFL                  SFL
+     A*%%TS  SD  20260129  011312  SHOURYA     REL-V7R5M0  5770-WDS
+     A  60                                  SFLNXTCHG
+     A            CCODEOPT       1   I 11  5
+     A            CCODECHR       5   O 11 29
+     A            CCODEAMNT      7Y 0O 11 61EDTWRD('     .  ')
+     A          R CCODECTL                  SFLCTL(CCODESFL)
+     A*%%TS  SD  20260205  002055  SHOURYA     REL-V7R5M0  5770-WDS
+     A                                      SFLSIZ(9999)
+     A                                      SFLPAG(0005)
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                      CF06(06 'CREATE')
+     A                                      OVERLAY
+     A  61                                  SFLDSP
+     A  62                                  SFLDSPCTL
+     A  63                                  SFLINZ
+     A  64                                  SFLCLR
+     A  65                                  SFLEND(*MORE)
+     A            WPPOS          4S 0H      SFLRCDNBR
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                  4 35'Charges Code'
+     A                                      COLOR(WHT)
+     A                                  9  4'Option'
+     A                                      COLOR(WHT)
+     A                                  9 28'Charge Code'
+     A                                      COLOR(WHT)
+     A                                  9 60'Charge Amount'
+     A                                      COLOR(WHT)
+     A                                  7 45'5=Display'
+     A                                      COLOR(BLU)
+     A                                  7  2'2=Change'
+     A                                      COLOR(BLU)
+     A                                  7 22'4=Delete'
+     A                                      COLOR(BLU)
+     A          R CCODEFOOT
+     A*%%TS  SD  20260219  090458  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      OVERLAY
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 36'F6=Create'
+     A                                      COLOR(BLU)
+     A            GARBAGE   R        B 21  3DSPATR(ND)
+     A            ERRMSG        50A  O 24  2COLOR(WHT)
+     A          R CCODE
+     A*%%TS  SD  20260203  060130  SHOURYA07   REL-V7R5M0  5770-WDS
+     A                                      CF03(03 'EXIT')
+     A                                      CF12(12 'CANCEL')
+     A                                  1  2'DATE:'
+     A                                      COLOR(WHT)
+     A                                  1  8DATE
+     A                                      EDTCDE(Y)
+     A                                  1 28'WELCOME TO PIO HEALTH PLUS'
+     A                                      COLOR(BLU)
+     A                                  1 67'TIME:'
+     A                                      COLOR(WHT)
+     A                                  1 73TIME
+     A                                  4 35'Charges Code'
+     A                                      COLOR(WHT)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A                                 23 69'F12=Cancel'
+     A                                      COLOR(BLU)
+     A                                  8 30'Charge Code..:'
+     A                                      COLOR(WHT)
+     A                                 10 30'Charge Amount:'
+     A                                      COLOR(WHT)
+     A            CCHR           5A  B  8 45
+     A  83                                  DSPATR(RI)
+     A  25                                  DSPATR(UL)
+     A  27                                  DSPATR(PR)
+     A            CAMNT          7A  B 10 45
+     A  84                                  DSPATR(RI)
+     A  25                                  DSPATR(UL)
+     A  28                                  DSPATR(PR)
+     A            ERRMSG        50A  O 24  2COLOR(WHT)

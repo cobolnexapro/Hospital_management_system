@@ -1,0 +1,11 @@
+     A          R PFPATAPPRE
+     A            PATNUMBER      5S 0       COLHDG('PATIENT NUMBER')
+     A            DOCNUMBER      5S 0       COLHDG('DOCTOR NUMBER')
+     A            SPECCODE       3A         COLHDG('SPECIALTY CODE')
+     A            APPDATE       10A         COLHDG('APPOINTMENT DATE')
+     A            APPTIME        8A         COLHDG('APPOINTMENT TIME')
+     A            PATNAME       20A         COLHDG('PATIENT NAME')
+     A            DOCNAME       30A         COLHDG('DOCTOR NAME')
+     A            SPECNAME      20A         COLHDG('SPECIALTY NAME')
+     A            STATUS         5A         COLHDG('STATUS')
+     A          K PATNUMBER

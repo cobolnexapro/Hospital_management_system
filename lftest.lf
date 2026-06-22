@@ -1,0 +1,19 @@
+     A                                      JDFTVAL
+     A          R LFINREC                   JFILE(PFADMIT PFCHARGES)
+     A          J                           JOIN(PFADMIT PFCHARGES)
+     A                                      JFLD(PATNUMBER PATNUMBE)
+     A            PATNUMBER
+     A            PNAME
+     A            SEX
+     A            DOB
+     A            ADMITDATE                 JREF(PFADMIT) ALIAS(ADMITDATE1)
+     A            ADMITTIME                 JREF(PFADMIT) ALIAS(ADMITTIME1)
+     A            MEDICALSER
+     A            DOCNUMBER
+     A            PADDRESS
+     A            PNUMBER
+     A            CHGAMNT1
+     A            TTLCHRG
+     A            TCHRG
+     A            TODAYDATE
+     A          K PATNUMBER

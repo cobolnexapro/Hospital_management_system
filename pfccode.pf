@@ -1,0 +1,5 @@
+                                            UNIQUE
+     A          R PFCCODEREC
+     A            CHARGEC        5A         COLHDG('CHARGE')
+     A            CODEC          7S 0       COLHDG('CODE')
+     A          K CHARGEC

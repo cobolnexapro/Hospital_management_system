@@ -1,0 +1,10 @@
+
+     A          R PFPAYREC
+     A            PYPATNUM       5S 0       COLHDG('PATIENT NUMBER')
+     A            PYNAME        20A         COLHDG('PATIENT NAME')
+     A            PYDATE        10A         COLHDG('ADMIT DATE')
+     A            PYTIME         8A         COLHDG('ADMIT TIME')
+     A            PYTTLCHR       9S 0       COLHDG('TOTAL CHARGES')
+     A            PYDAMNT        7S 0       COLHDG('DISCOUNT AMNT')
+     A            PYTDATE       10A         COLHDG('TODAY DATE')
+     A          K PYPATNUM
